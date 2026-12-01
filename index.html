@@ -11,17 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<!-- خط عادي وواضح -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- خط Noto Sans Arabic العادي -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
   --river:#0d4f8b; --deep:#0a2f52; --sand:#d8bf8f; --sand-soft:#efe4cc;
   --paper:#f4f8fb; --ink:#14293b; --muted:#5a6c7b; --line:#d3dee7;
 
-  /* خط عادي موحد */
-  --display:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-  --body:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  /* خط عادي مثل الصورة الثانية */
+  --display:"Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  --body:"Noto Sans Arabic",Tahoma,Arial,sans-serif;
 }
 
 *{box-sizing:border-box;margin:0}
@@ -31,7 +31,7 @@ body{
   font-family:var(--body);
   background:var(--paper);
   color:var(--ink);
-  line-height:1.8;
+  line-height:1.85;
   font-size:17px;
 }
 
@@ -88,17 +88,17 @@ a{color:inherit}
 .hero h1{
   font-family:var(--display);
   font-weight:700;
-  font-size:clamp(4rem,15vw,9.5rem);
-  line-height:1.2;
+  font-size:clamp(3.6rem,13vw,8.5rem);
+  line-height:1.25;
   letter-spacing:0
 }
 
 .hero p{
-  font-size:clamp(1.05rem,2.4vw,1.4rem);
+  font-size:clamp(1.05rem,2.4vw,1.35rem);
   max-width:30ch;
   margin-top:.6rem;
   color:var(--sand-soft);
-  font-weight:500
+  font-weight:400
 }
 
 .hero .go{
@@ -123,7 +123,7 @@ section.block{
 
 h2{
   font-family:var(--display);
-  font-size:clamp(1.9rem,4.5vw,2.8rem);
+  font-size:clamp(1.8rem,4vw,2.6rem);
   font-weight:700;
   color:var(--deep);
   margin-bottom:1.2rem
@@ -223,7 +223,7 @@ h2{
 }
 
 .articles h3{
-  font-size:1.2rem;
+  font-size:1.15rem;
   font-weight:700
 }
 
