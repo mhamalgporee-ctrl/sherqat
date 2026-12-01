@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,83 +8,328 @@
 <meta name="description" content="صور ومقالات عن الشرقاط">
 <meta property="og:title" content="الشرقاط">
 <meta property="og:image" content="hero.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- الخطوط الجديدة -->
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --river:#0d4f8b; --deep:#0a2f52; --sand:#d8bf8f; --sand-soft:#efe4cc;
   --paper:#f4f8fb; --ink:#14293b; --muted:#5a6c7b; --line:#d3dee7;
-  --display:"Reem Kufi","Noto Kufi Arabic",Tahoma,sans-serif;
-  --body:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+
+  /* الخطوط الجديدة */
+  --display:"Alexandria","Noto Sans Arabic",Tahoma,sans-serif;
+  --body:"Tajawal","Noto Sans Arabic",Tahoma,sans-serif;
 }
+
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px}
+
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.8;
+  font-size:17px;
+}
+
 a{color:inherit}
-:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+
+:focus-visible{
+  outline:3px solid var(--sand);
+  outline-offset:3px
+}
 
 /* Hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;
-  background:var(--deep) url(hero.png) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(8,30,52,.55) 0%,rgba(8,30,52,0) 30%,rgba(8,30,52,0) 50%,rgba(8,30,52,.75) 100%)}
-.nav{position:relative;display:flex;gap:1.5rem;padding:1.2rem clamp(1rem,4vw,3rem);font-weight:500}
-.nav a{text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  color:#fff;
+  background:var(--deep) url(hero.png) center/cover no-repeat
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,
+    rgba(8,30,52,.55) 0%,
+    rgba(8,30,52,0) 30%,
+    rgba(8,30,52,0) 50%,
+    rgba(8,30,52,.75) 100%)
+}
+
+.nav{
+  position:relative;
+  display:flex;
+  gap:1.5rem;
+  padding:1.2rem clamp(1rem,4vw,3rem);
+  font-weight:600
+}
+
+.nav a{
+  text-decoration:none;
+  padding:.2rem 0;
+  border-bottom:2px solid transparent
+}
+
 .nav a:hover{border-color:var(--sand)}
-.hero-text{position:relative;margin-top:auto;padding:0 clamp(1rem,4vw,3rem) clamp(2rem,7vh,4rem)}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(4.5rem,18vw,11rem);line-height:1;letter-spacing:0}
-.hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:30ch;margin-top:.6rem;color:var(--sand-soft)}
-.hero .go{display:inline-block;margin-top:1.4rem;background:var(--sand);color:var(--deep);font-weight:600;
-  padding:.65rem 1.6rem;border-radius:999px;text-decoration:none}
+
+.hero-text{
+  position:relative;
+  margin-top:auto;
+  padding:0 clamp(1rem,4vw,3rem) clamp(2rem,7vh,4rem)
+}
+
+.hero h1{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(4.5rem,18vw,11rem);
+  line-height:1.2;
+  letter-spacing:0
+}
+
+.hero p{
+  font-size:clamp(1.05rem,2.4vw,1.4rem);
+  max-width:30ch;
+  margin-top:.6rem;
+  color:var(--sand-soft);
+  font-weight:500
+}
+
+.hero .go{
+  display:inline-block;
+  margin-top:1.4rem;
+  background:var(--sand);
+  color:var(--deep);
+  font-weight:700;
+  padding:.65rem 1.6rem;
+  border-radius:999px;
+  text-decoration:none
+}
+
 .hero .go:hover{background:#fff}
 
 /* Sections */
-section.block{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem);max-width:1300px;margin:auto}
-h2{font-family:var(--display);font-size:clamp(2rem,5vw,3rem);color:var(--deep);margin-bottom:1.2rem}
+section.block{
+  padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem);
+  max-width:1300px;
+  margin:auto
+}
+
+h2{
+  font-family:var(--display);
+  font-size:clamp(2rem,5vw,3rem);
+  font-weight:700;
+  color:var(--deep);
+  margin-bottom:1.2rem
+}
 
 /* Filters */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
-.filters button{font:inherit;font-size:.95rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
-  padding:.3rem 1.1rem;border-radius:999px}
-.filters button[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:#fff}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-bottom:1.6rem
+}
 
-/* Gallery: keeps every photo at its own size and shape */
-.gallery{column-width:280px;column-gap:14px}
-.gallery figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;border-radius:4px;background:var(--line)}
-.gallery button{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:none}
-.gallery img{display:block;width:100%;height:auto}
-.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .8rem .6rem;color:#fff;font-size:.95rem;
-  background:linear-gradient(to top,rgba(8,30,52,.8),transparent);opacity:0;transition:opacity .2s;text-align:right}
-.gallery figure:hover figcaption,.gallery figure:focus-within figcaption{opacity:1}
-@media (hover:none){.gallery figcaption{opacity:1}}
+.filters button{
+  font:inherit;
+  font-size:.95rem;
+  cursor:pointer;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  padding:.3rem 1.1rem;
+  border-radius:999px
+}
+
+.filters button[aria-pressed="true"]{
+  background:var(--river);
+  border-color:var(--river);
+  color:#fff
+}
+
+/* Gallery */
+.gallery{
+  column-width:280px;
+  column-gap:14px
+}
+
+.gallery figure{
+  break-inside:avoid;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+  border-radius:4px;
+  background:var(--line)
+}
+
+.gallery button{
+  display:block;
+  width:100%;
+  border:0;
+  padding:0;
+  cursor:zoom-in;
+  background:none
+}
+
+.gallery img{
+  display:block;
+  width:100%;
+  height:auto
+}
+
+.gallery figcaption{
+  position:absolute;
+  inset:auto 0 0 0;
+  padding:1.6rem .8rem .6rem;
+  color:#fff;
+  font-size:.95rem;
+  background:linear-gradient(to top,rgba(8,30,52,.8),transparent);
+  opacity:0;
+  transition:opacity .2s;
+  text-align:right
+}
+
+.gallery figure:hover figcaption,
+.gallery figure:focus-within figcaption{
+  opacity:1
+}
+
+@media (hover:none){
+  .gallery figcaption{opacity:1}
+}
 
 /* Articles */
-.articles{list-style:none;padding:0;border-top:1px solid var(--line)}
-.articles li{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.articles h3{font-size:1.2rem;font-weight:600}
-.articles p{color:var(--muted);font-size:.95rem}
-.articles .acts{display:flex;gap:.6rem}
-.articles .acts a{text-decoration:none;font-size:.95rem;padding:.35rem 1.1rem;border-radius:999px;border:1px solid var(--river);color:var(--river)}
-.articles .acts a:first-child{background:var(--river);color:#fff}
-.empty{color:var(--muted);padding:1.5rem 0}
+.articles{
+  list-style:none;
+  padding:0;
+  border-top:1px solid var(--line)
+}
 
-footer{background:var(--deep);color:var(--sand-soft);text-align:center;padding:2rem 1rem;font-size:.95rem}
+.articles li{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  padding:1.2rem 0;
+  border-bottom:1px solid var(--line)
+}
+
+.articles h3{
+  font-size:1.2rem;
+  font-weight:700
+}
+
+.articles p{
+  color:var(--muted);
+  font-size:.95rem
+}
+
+.articles .acts{
+  display:flex;
+  gap:.6rem
+}
+
+.articles .acts a{
+  text-decoration:none;
+  font-size:.95rem;
+  padding:.35rem 1.1rem;
+  border-radius:999px;
+  border:1px solid var(--river);
+  color:var(--river)
+}
+
+.articles .acts a:first-child{
+  background:var(--river);
+  color:#fff
+}
+
+.empty{
+  color:var(--muted);
+  padding:1.5rem 0
+}
+
+footer{
+  background:var(--deep);
+  color:var(--sand-soft);
+  text-align:center;
+  padding:2rem 1rem;
+  font-size:.95rem
+}
 
 /* Lightbox */
-dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:0;color:#fff}
-dialog::backdrop{background:rgba(5,18,32,.94)}
-.lb{display:grid;grid-template-rows:1fr auto;height:100%;padding:1rem}
-.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
-.lb .imgwrap{display:flex;min-height:0}
-.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem}
-.lb button{font:inherit;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:.4rem 1.2rem;cursor:pointer}
-.lb button:hover{background:rgba(255,255,255,.28)}
+dialog{
+  border:0;
+  background:transparent;
+  max-width:100vw;
+  max-height:100vh;
+  width:100vw;
+  height:100vh;
+  padding:0;
+  color:#fff
+}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+dialog::backdrop{
+  background:rgba(5,18,32,.94)
+}
+
+.lb{
+  display:grid;
+  grid-template-rows:1fr auto;
+  height:100%;
+  padding:1rem
+}
+
+.lb img{
+  max-width:100%;
+  max-height:100%;
+  margin:auto;
+  object-fit:contain;
+  min-height:0
+}
+
+.lb .imgwrap{
+  display:flex;
+  min-height:0
+}
+
+.lb .bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding-top:.8rem
+}
+
+.lb button{
+  font:inherit;
+  background:rgba(255,255,255,.14);
+  border:0;
+  color:#fff;
+  border-radius:999px;
+  padding:.4rem 1.2rem;
+  cursor:pointer
+}
+
+.lb button:hover{
+  background:rgba(255,255,255,.28)
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
 </style>
 </head>
+
 <body>
 
 <header class="hero">
@@ -93,6 +339,7 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     <a href="#stories">قصص</a>
     <a href="#religious-pdf">مقالات دينية</a>
   </nav>
+
   <div class="hero-text">
     <h1>الشرقاط</h1>
     <p>صور ومقالات من الشرقاط</p>
@@ -101,6 +348,7 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
 </header>
 
 <main>
+
   <section class="block" id="religious">
     <h2>صور دينية</h2>
     <div class="gallery" id="gallery-religious"></div>
@@ -120,13 +368,17 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     <h2>مقالات دينية</h2>
     <ul class="articles" id="list-religious"></ul>
   </section>
+
 </main>
 
 <footer>الشرقاط</footer>
 
 <dialog id="lb" aria-label="عرض الصورة">
   <div class="lb">
-    <div class="imgwrap"><img id="lbImg" alt=""></div>
+    <div class="imgwrap">
+      <img id="lbImg" alt="">
+    </div>
+
     <div class="bar">
       <button id="next" type="button">التالية</button>
       <span id="lbCap"></span>
@@ -140,22 +392,25 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
 
 <script>
 (function(){
+
   // اسم حسابك واسم المستودع (لا تغيّره)
   var R = { owner: 'mhamalgporee-ctrl', repo: 'sherqat' };
   var API = 'https://api.github.com/repos/' + R.owner + '/' + R.repo + '/contents/';
 
   var photoSections = [
     { folder: 'religious', box: 'gallery-religious', empty: 'لا توجد صور بعد. ارفع صورك إلى مجلد religious' },
-    { folder: 'nature',    box: 'gallery-nature',    empty: 'لا توجد صور بعد. ارفع صورك إلى مجلد nature' }
+    { folder: 'nature', box: 'gallery-nature', empty: 'لا توجد صور بعد. ارفع صورك إلى مجلد nature' }
   ];
+
   var pdfGroups = [
-    { prefix: 'story-',     ul: 'list-stories',   empty: 'لا توجد قصص بعد. ارفع ملف PDF يبدأ اسمه بـ story-' },
+    { prefix: 'story-', ul: 'list-stories', empty: 'لا توجد قصص بعد. ارفع ملف PDF يبدأ اسمه بـ story-' },
     { prefix: 'religious-', ul: 'list-religious', empty: 'لا توجد مقالات بعد. ارفع ملف PDF يبدأ اسمه بـ religious-' }
   ];
 
   var lb = document.getElementById('lb'),
       lbImg = document.getElementById('lbImg'),
       lbCap = document.getElementById('lbCap');
+
   var list = [], idx = 0;
 
   function el(tag, attrs, text){
@@ -164,15 +419,21 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     if (text) e.textContent = text;
     return e;
   }
+
   function getJSON(url){
-    return fetch(url).then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); });
+    return fetch(url).then(function(res){
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    });
   }
+
   function note(container, msg){
     container.textContent = '';
     container.appendChild(el('p', {class:'empty'}, msg));
   }
 
   /* ---------- الصور: تُقرأ تلقائياً من المجلدات ---------- */
+
   var IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
   var CAMERA = /^(img|dsc|pxl|photo|wa|screenshot|image|\d)/i;
 
@@ -182,87 +443,212 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
   }
 
   function renderGallery(sec, files){
+
     var box = document.getElementById(sec.box);
     box.textContent = '';
-    var items = files.filter(function(f){ return f.type === 'file' && IMG.test(f.name); })
-      .sort(function(a, b){ return a.name < b.name ? -1 : 1; })
-      .map(function(f){
-        return { src: sec.folder + '/' + encodeURIComponent(f.name), title: photoTitle(f.name) };
-      });
-    if (!items.length){ note(box, sec.empty); return; }
+
+    var items = files.filter(function(f){
+      return f.type === 'file' && IMG.test(f.name);
+    })
+    .sort(function(a, b){
+      return a.name < b.name ? -1 : 1;
+    })
+    .map(function(f){
+      return {
+        src: sec.folder + '/' + encodeURIComponent(f.name),
+        title: photoTitle(f.name)
+      };
+    });
+
+    if (!items.length){
+      note(box, sec.empty);
+      return;
+    }
+
     items.forEach(function(p, i){
+
       var f = el('figure');
-      var b = el('button', {type:'button', 'aria-label': 'فتح الصورة ' + (p.title || '')});
-      b.appendChild(el('img', {src:p.src, alt:p.title, loading:'lazy', decoding:'async'}));
-      b.onclick = function(){ list = items; open(i); };
+
+      var b = el('button', {
+        type:'button',
+        'aria-label': 'فتح الصورة ' + (p.title || '')
+      });
+
+      b.appendChild(el('img', {
+        src:p.src,
+        alt:p.title,
+        loading:'lazy',
+        decoding:'async'
+      }));
+
+      b.onclick = function(){
+        list = items;
+        open(i);
+      };
+
       f.appendChild(b);
-      if (p.title) f.appendChild(el('figcaption', null, p.title));
+
+      if (p.title){
+        f.appendChild(el('figcaption', null, p.title));
+      }
+
       box.appendChild(f);
     });
   }
 
   function loadPhotos(){
+
     photoSections.forEach(function(sec){
+
       getJSON(API + sec.folder)
-        .then(function(files){ renderGallery(sec, files); })
+        .then(function(files){
+          renderGallery(sec, files);
+        })
         .catch(function(err){
-          note(document.getElementById(sec.box),
-            String(err.message) === '404' ? sec.empty : 'تعذر تحميل الصور. حدّث الصفحة بعد قليل.');
+
+          note(
+            document.getElementById(sec.box),
+            String(err.message) === '404'
+              ? sec.empty
+              : 'تعذر تحميل الصور. حدّث الصفحة بعد قليل.'
+          );
+
         });
+
     });
   }
 
   /* ---------- العرض المكبّر ---------- */
+
   function open(i){
+
     idx = (i + list.length) % list.length;
+
     var p = list[idx];
-    lbImg.src = p.src; lbImg.alt = p.title || '';
+
+    lbImg.src = p.src;
+    lbImg.alt = p.title || '';
     lbCap.textContent = p.title || '';
+
     if (!lb.open) lb.showModal();
   }
-  document.getElementById('close').onclick = function(){ lb.close(); };
-  document.getElementById('next').onclick = function(){ open(idx + 1); };
-  document.getElementById('prev').onclick = function(){ open(idx - 1); };
-  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+
+  document.getElementById('close').onclick = function(){
+    lb.close();
+  };
+
+  document.getElementById('next').onclick = function(){
+    open(idx + 1);
+  };
+
+  document.getElementById('prev').onclick = function(){
+    open(idx - 1);
+  };
+
+  lb.addEventListener('click', function(e){
+    if (e.target === lb) lb.close();
+  });
+
   document.addEventListener('keydown', function(e){
+
     if (!lb.open) return;
+
     if (e.key === 'ArrowLeft') open(idx + 1);
     if (e.key === 'ArrowRight') open(idx - 1);
+
   });
 
   /* ---------- ملفات PDF ---------- */
+
   function titleOf(name, prefix){
-    var t = name.slice(prefix.length).replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim();
+
+    var t = name.slice(prefix.length)
+      .replace(/\.pdf$/i, '')
+      .replace(/[-_]+/g, ' ')
+      .trim();
+
     return t || name;
   }
+
   function fillGroup(g, files){
+
     var ul = document.getElementById(g.ul);
     ul.textContent = '';
+
     var mine = files.filter(function(f){
+
       var n = f.name.toLowerCase();
-      return f.type === 'file' && n.indexOf(g.prefix) === 0 && /\.pdf$/.test(n);
+
+      return f.type === 'file' &&
+        n.indexOf(g.prefix) === 0 &&
+        /\.pdf$/.test(n);
+
     });
-    if (!mine.length){ ul.appendChild(el('li')).appendChild(el('p', {class:'empty'}, g.empty)); return; }
+
+    if (!mine.length){
+
+      ul.appendChild(el('li'))
+        .appendChild(el('p', {class:'empty'}, g.empty));
+
+      return;
+    }
+
     mine.forEach(function(f){
+
       var li = el('li');
       var info = el('div');
-      info.appendChild(el('h3', null, titleOf(f.name, g.prefix)));
+
+      info.appendChild(
+        el('h3', null, titleOf(f.name, g.prefix))
+      );
+
       var acts = el('div', {class:'acts'});
-      acts.appendChild(el('a', {href: encodeURIComponent(f.name), target:'_blank', rel:'noopener'}, 'قراءة'));
-      li.appendChild(info); li.appendChild(acts);
+
+      acts.appendChild(
+        el('a', {
+          href: encodeURIComponent(f.name),
+          target:'_blank',
+          rel:'noopener'
+        }, 'قراءة')
+      );
+
+      li.appendChild(info);
+      li.appendChild(acts);
+
       ul.appendChild(li);
+
     });
   }
+
   function loadPdfs(){
+
     getJSON(API)
-      .then(function(files){ pdfGroups.forEach(function(g){ fillGroup(g, files); }); })
+      .then(function(files){
+
+        pdfGroups.forEach(function(g){
+          fillGroup(g, files);
+        });
+
+      })
       .catch(function(){
-        pdfGroups.forEach(function(g){ note(document.getElementById(g.ul), 'تعذر تحميل القائمة. حدّث الصفحة بعد قليل.'); });
+
+        pdfGroups.forEach(function(g){
+
+          note(
+            document.getElementById(g.ul),
+            'تعذر تحميل القائمة. حدّث الصفحة بعد قليل.'
+          );
+
+        });
+
       });
   }
 
-  loadPhotos(); loadPdfs();
+  loadPhotos();
+  loadPdfs();
+
 })();
 </script>
+
 </body>
 </html>
