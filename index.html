@@ -90,7 +90,8 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
   <nav class="nav" aria-label="التنقل">
     <a href="#religious">صور دينية</a>
     <a href="#nature">ورود وطبيعة</a>
-    <a href="#articles">المقالات</a>
+    <a href="#stories">قصص</a>
+    <a href="#religious-pdf">مقالات دينية</a>
   </nav>
   <div class="hero-text">
     <h1>الشرقاط</h1>
@@ -110,9 +111,14 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     <div class="gallery" id="gallery-nature"></div>
   </section>
 
-  <section class="block" id="articles">
-    <h2>المقالات</h2>
-    <ul class="articles" id="articleList"></ul>
+  <section class="block" id="stories">
+    <h2>قصص</h2>
+    <ul class="articles" id="list-stories"></ul>
+  </section>
+
+  <section class="block" id="religious-pdf">
+    <h2>مقالات دينية</h2>
+    <ul class="articles" id="list-religious"></ul>
   </section>
 </main>
 
@@ -132,14 +138,21 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
   </div>
 </dialog>
 
-<script src="data.js"></script>
 <script>
 (function(){
-  var sections = [
-    { id: 'gallery-religious', items: window.RELIGIOUS || [], empty: 'لا توجد صور دينية بعد. أضفها إلى مجلد images/religious ثم سجلها في data.js.' },
-    { id: 'gallery-nature',    items: window.NATURE || [],    empty: 'لا توجد صور بعد. أضفها إلى مجلد images/nature ثم سجلها في data.js.' }
+  // اسم حسابك واسم المستودع (لا تغيّره)
+  var R = { owner: 'mhamalgporee-ctrl', repo: 'sherqat' };
+  var API = 'https://api.github.com/repos/' + R.owner + '/' + R.repo + '/contents/';
+
+  var photoSections = [
+    { folder: 'religious', box: 'gallery-religious', empty: 'لا توجد صور بعد. ارفع صورك إلى مجلد religious' },
+    { folder: 'nature',    box: 'gallery-nature',    empty: 'لا توجد صور بعد. ارفع صورك إلى مجلد nature' }
   ];
-  var articles = window.ARTICLES || [];
+  var pdfGroups = [
+    { prefix: 'story-',     ul: 'list-stories',   empty: 'لا توجد قصص بعد. ارفع ملف PDF يبدأ اسمه بـ story-' },
+    { prefix: 'religious-', ul: 'list-religious', empty: 'لا توجد مقالات بعد. ارفع ملف PDF يبدأ اسمه بـ religious-' }
+  ];
+
   var lb = document.getElementById('lb'),
       lbImg = document.getElementById('lbImg'),
       lbCap = document.getElementById('lbCap');
@@ -151,21 +164,55 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     if (text) e.textContent = text;
     return e;
   }
+  function getJSON(url){
+    return fetch(url).then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); });
+  }
+  function note(container, msg){
+    container.textContent = '';
+    container.appendChild(el('p', {class:'empty'}, msg));
+  }
 
-  function renderGallery(sec){
-    var box = document.getElementById(sec.id);
-    if (!sec.items.length){ box.appendChild(el('p', {class:'empty'}, sec.empty)); return; }
-    sec.items.forEach(function(p, i){
+  /* ---------- الصور: تُقرأ تلقائياً من المجلدات ---------- */
+  var IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var CAMERA = /^(img|dsc|pxl|photo|wa|screenshot|image|\d)/i;
+
+  function photoTitle(name){
+    var t = name.replace(IMG, '').replace(/[-_]+/g, ' ').trim();
+    return CAMERA.test(t) ? '' : t;
+  }
+
+  function renderGallery(sec, files){
+    var box = document.getElementById(sec.box);
+    box.textContent = '';
+    var items = files.filter(function(f){ return f.type === 'file' && IMG.test(f.name); })
+      .sort(function(a, b){ return a.name < b.name ? -1 : 1; })
+      .map(function(f){
+        return { src: sec.folder + '/' + encodeURIComponent(f.name), title: photoTitle(f.name) };
+      });
+    if (!items.length){ note(box, sec.empty); return; }
+    items.forEach(function(p, i){
       var f = el('figure');
-      var b = el('button', {type:'button', 'aria-label': 'فتح: ' + (p.title || 'صورة')});
-      b.appendChild(el('img', {src:p.src, alt:p.title || '', loading:'lazy', decoding:'async'}));
-      b.onclick = function(){ list = sec.items; open(i); };
+      var b = el('button', {type:'button', 'aria-label': 'فتح الصورة ' + (p.title || '')});
+      b.appendChild(el('img', {src:p.src, alt:p.title, loading:'lazy', decoding:'async'}));
+      b.onclick = function(){ list = items; open(i); };
       f.appendChild(b);
       if (p.title) f.appendChild(el('figcaption', null, p.title));
       box.appendChild(f);
     });
   }
 
+  function loadPhotos(){
+    photoSections.forEach(function(sec){
+      getJSON(API + sec.folder)
+        .then(function(files){ renderGallery(sec, files); })
+        .catch(function(err){
+          note(document.getElementById(sec.box),
+            String(err.message) === '404' ? sec.empty : 'تعذر تحميل الصور. حدّث الصفحة بعد قليل.');
+        });
+    });
+  }
+
+  /* ---------- العرض المكبّر ---------- */
   function open(i){
     idx = (i + list.length) % list.length;
     var p = list[idx];
@@ -183,26 +230,38 @@ dialog::backdrop{background:rgba(5,18,32,.94)}
     if (e.key === 'ArrowRight') open(idx - 1);
   });
 
-  function renderArticles(){
-    var ul = document.getElementById('articleList');
-    if (!articles.length){
-      ul.appendChild(el('li', null)).appendChild(el('p', {class:'empty'}, 'لا توجد مقالات بعد. أضف ملفات PDF إلى مجلد articles ثم سجلها في data.js.'));
-      return;
-    }
-    articles.forEach(function(a){
+  /* ---------- ملفات PDF ---------- */
+  function titleOf(name, prefix){
+    var t = name.slice(prefix.length).replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim();
+    return t || name;
+  }
+  function fillGroup(g, files){
+    var ul = document.getElementById(g.ul);
+    ul.textContent = '';
+    var mine = files.filter(function(f){
+      var n = f.name.toLowerCase();
+      return f.type === 'file' && n.indexOf(g.prefix) === 0 && /\.pdf$/.test(n);
+    });
+    if (!mine.length){ ul.appendChild(el('li')).appendChild(el('p', {class:'empty'}, g.empty)); return; }
+    mine.forEach(function(f){
       var li = el('li');
       var info = el('div');
-      info.appendChild(el('h3', null, a.title || a.file));
-      var meta = [a.desc, a.date].filter(Boolean).join(' - ');
-      if (meta) info.appendChild(el('p', null, meta));
+      info.appendChild(el('h3', null, titleOf(f.name, g.prefix)));
       var acts = el('div', {class:'acts'});
-      acts.appendChild(el('a', {href:a.file, target:'_blank', rel:'noopener'}, 'قراءة'));
+      acts.appendChild(el('a', {href: encodeURIComponent(f.name), target:'_blank', rel:'noopener'}, 'قراءة'));
       li.appendChild(info); li.appendChild(acts);
       ul.appendChild(li);
     });
   }
+  function loadPdfs(){
+    getJSON(API)
+      .then(function(files){ pdfGroups.forEach(function(g){ fillGroup(g, files); }); })
+      .catch(function(){
+        pdfGroups.forEach(function(g){ note(document.getElementById(g.ul), 'تعذر تحميل القائمة. حدّث الصفحة بعد قليل.'); });
+      });
+  }
 
-  sections.forEach(renderGallery); renderArticles();
+  loadPhotos(); loadPdfs();
 })();
 </script>
 </body>
