@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشرقاط</title>
+<meta name="description" content="صور ومقالات عن الشرقاط">
+<meta property="og:title" content="الشرقاط">
+<meta property="og:image" content="hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --river:#0d4f8b; --deep:#0a2f52; --sand:#d8bf8f; --sand-soft:#efe4cc;
+  --paper:#f4f8fb; --ink:#14293b; --muted:#5a6c7b; --line:#d3dee7;
+  --display:"Reem Kufi","Noto Kufi Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;
+  background:var(--deep) url(hero.png) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(8,30,52,.55) 0%,rgba(8,30,52,0) 30%,rgba(8,30,52,0) 50%,rgba(8,30,52,.75) 100%)}
+.nav{position:relative;display:flex;gap:1.5rem;padding:1.2rem clamp(1rem,4vw,3rem);font-weight:500}
+.nav a{text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--sand)}
+.hero-text{position:relative;margin-top:auto;padding:0 clamp(1rem,4vw,3rem) clamp(2rem,7vh,4rem)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(4.5rem,18vw,11rem);line-height:1;letter-spacing:0}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:30ch;margin-top:.6rem;color:var(--sand-soft)}
+.hero .go{display:inline-block;margin-top:1.4rem;background:var(--sand);color:var(--deep);font-weight:600;
+  padding:.65rem 1.6rem;border-radius:999px;text-decoration:none}
+.hero .go:hover{background:#fff}
+
+/* Sections */
+section.block{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem);max-width:1300px;margin:auto}
+h2{font-family:var(--display);font-size:clamp(2rem,5vw,3rem);color:var(--deep);margin-bottom:1.2rem}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.filters button{font:inherit;font-size:.95rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:.3rem 1.1rem;border-radius:999px}
+.filters button[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:#fff}
+
+/* Gallery: keeps every photo at its own size and shape */
+.gallery{column-width:280px;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;border-radius:4px;background:var(--line)}
+.gallery button{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:none}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .8rem .6rem;color:#fff;font-size:.95rem;
+  background:linear-gradient(to top,rgba(8,30,52,.8),transparent);opacity:0;transition:opacity .2s;text-align:right}
+.gallery figure:hover figcaption,.gallery figure:focus-within figcaption{opacity:1}
+@media (hover:none){.gallery figcaption{opacity:1}}
+
+/* Articles */
+.articles{list-style:none;padding:0;border-top:1px solid var(--line)}
+.articles li{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.articles h3{font-size:1.2rem;font-weight:600}
+.articles p{color:var(--muted);font-size:.95rem}
+.articles .acts{display:flex;gap:.6rem}
+.articles .acts a{text-decoration:none;font-size:.95rem;padding:.35rem 1.1rem;border-radius:999px;border:1px solid var(--river);color:var(--river)}
+.articles .acts a:first-child{background:var(--river);color:#fff}
+.empty{color:var(--muted);padding:1.5rem 0}
+
+footer{background:var(--deep);color:var(--sand-soft);text-align:center;padding:2rem 1rem;font-size:.95rem}
+
+/* Lightbox */
+dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:0;color:#fff}
+dialog::backdrop{background:rgba(5,18,32,.94)}
+.lb{display:grid;grid-template-rows:1fr auto;height:100%;padding:1rem}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
+.lb .imgwrap{display:flex;min-height:0}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem}
+.lb button{font:inherit;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:.4rem 1.2rem;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.28)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav" aria-label="التنقل">
+    <a href="#religious">صور دينية</a>
+    <a href="#nature">ورود وطبيعة</a>
+    <a href="#articles">المقالات</a>
+  </nav>
+  <div class="hero-text">
+    <h1>الشرقاط</h1>
+    <p>صور ومقالات من الشرقاط</p>
+    <a class="go" href="#religious">تصفح الصور</a>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="religious">
+    <h2>صور دينية</h2>
+    <div class="gallery" id="gallery-religious"></div>
+  </section>
+
+  <section class="block" id="nature">
+    <h2>ورود وطبيعة</h2>
+    <div class="gallery" id="gallery-nature"></div>
+  </section>
+
+  <section class="block" id="articles">
+    <h2>المقالات</h2>
+    <ul class="articles" id="articleList"></ul>
+  </section>
+</main>
+
+<footer>الشرقاط</footer>
+
+<dialog id="lb" aria-label="عرض الصورة">
+  <div class="lb">
+    <div class="imgwrap"><img id="lbImg" alt=""></div>
+    <div class="bar">
+      <button id="next" type="button">التالية</button>
+      <span id="lbCap"></span>
+      <span>
+        <button id="prev" type="button">السابقة</button>
+        <button id="close" type="button">إغلاق</button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var sections = [
+    { id: 'gallery-religious', items: window.RELIGIOUS || [], empty: 'لا توجد صور دينية بعد. أضفها إلى مجلد images/religious ثم سجلها في data.js.' },
+    { id: 'gallery-nature',    items: window.NATURE || [],    empty: 'لا توجد صور بعد. أضفها إلى مجلد images/nature ثم سجلها في data.js.' }
+  ];
+  var articles = window.ARTICLES || [];
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap');
+  var list = [], idx = 0;
+
+  function el(tag, attrs, text){
+    var e = document.createElement(tag);
+    for (var k in (attrs||{})) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function renderGallery(sec){
+    var box = document.getElementById(sec.id);
+    if (!sec.items.length){ box.appendChild(el('p', {class:'empty'}, sec.empty)); return; }
+    sec.items.forEach(function(p, i){
+      var f = el('figure');
+      var b = el('button', {type:'button', 'aria-label': 'فتح: ' + (p.title || 'صورة')});
+      b.appendChild(el('img', {src:p.src, alt:p.title || '', loading:'lazy', decoding:'async'}));
+      b.onclick = function(){ list = sec.items; open(i); };
+      f.appendChild(b);
+      if (p.title) f.appendChild(el('figcaption', null, p.title));
+      box.appendChild(f);
+    });
+  }
+
+  function open(i){
+    idx = (i + list.length) % list.length;
+    var p = list[idx];
+    lbImg.src = p.src; lbImg.alt = p.title || '';
+    lbCap.textContent = p.title || '';
+    if (!lb.open) lb.showModal();
+  }
+  document.getElementById('close').onclick = function(){ lb.close(); };
+  document.getElementById('next').onclick = function(){ open(idx + 1); };
+  document.getElementById('prev').onclick = function(){ open(idx - 1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft') open(idx + 1);
+    if (e.key === 'ArrowRight') open(idx - 1);
+  });
+
+  function renderArticles(){
+    var ul = document.getElementById('articleList');
+    if (!articles.length){
+      ul.appendChild(el('li', null)).appendChild(el('p', {class:'empty'}, 'لا توجد مقالات بعد. أضف ملفات PDF إلى مجلد articles ثم سجلها في data.js.'));
+      return;
+    }
+    articles.forEach(function(a){
+      var li = el('li');
+      var info = el('div');
+      info.appendChild(el('h3', null, a.title || a.file));
+      var meta = [a.desc, a.date].filter(Boolean).join(' - ');
+      if (meta) info.appendChild(el('p', null, meta));
+      var acts = el('div', {class:'acts'});
+      acts.appendChild(el('a', {href:a.file, target:'_blank', rel:'noopener'}, 'قراءة'));
+      li.appendChild(info); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+
+  sections.forEach(renderGallery); renderArticles();
+})();
+</script>
+</body>
+</html>
